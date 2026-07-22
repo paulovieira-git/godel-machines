@@ -2,34 +2,34 @@
 
 import os
 
-# Ler o próprio código-fonte
+# Read the source code itself
 with open(__file__, "r", encoding="utf-8") as f:
     codigo = f.read()
 
-# Contador que será alterado
-if "# CONTADOR:" not in codigo:
-    print("Marcador não encontrado.")
+# Counter to be changed
+if "# COUNTER:" not in codigo:
+    print("Bookmark not found.")
     exit()
 
-# Encontrar o valor atual
+# Read a current value
 for linha in codigo.splitlines():
-    if linha.startswith("# CONTADOR:"):
-        contador = int(linha.split(":")[1].strip())
+    if linha.startswith("# COUNTER:"):
+        COUNTER = int(linha.split(":")[1].strip())
         break
 
-novo_contador = contador + 1
+new_COUNTER = COUNTER + 1
 
-# Substituir o valor no código
+# Replace the value in the source code
 codigo = codigo.replace(
-    f"# CONTADOR: {contador}",
-    f"# CONTADOR: {novo_contador}"
+    f"# COUNTER: {COUNTER}",
+    f"# COUNTER: {new_COUNTER}"
 )
 
-# Escrever novamente o ficheiro
+# Rewrite the file
 with open(__file__, "w", encoding="utf-8") as f:
     f.write(codigo)
 
-print(f"O programa executou-se {contador} vezes.")
-print(f"O código foi alterado para CONTADOR = {novo_contador}")
+print(f"The program run {COUNTER} vezes.")
+print(f"The code was changec to COUNTER = {new_COUNTER}")
 
-# CONTADOR: 5
+# COUNTER: 5
